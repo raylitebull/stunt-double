@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Linux x86_64 entry point. Working files and credentials stay outside the checkout.
+set -euo pipefail
+umask 077
+here=$(cd -- "$(dirname -- "$0")" && pwd -P)
+root=${SD_ROOT:-"$HOME/.local/share/stunt-double"}
+[[ $root == /* && $root != *[!A-Za-z0-9_./-]* && $root != / ]] || { echo 'Choose an absolute runtime path without spaces.' >&2; exit 2; }
+# The dedicated environment excludes cloud keys and unrelated OpenClaw state.
+exec env -i USER="$(id -un)" LANG=C.UTF-8 TZ=UTC PATH=/usr/local/bin:/usr/bin:/bin \
+  SD="$root" HOME="$root/home" OPENSHELL_TELEMETRY_ENABLED=false \
+  SD_WIDTH="${SD_WIDTH:-360}" SD_FICTIONAL_INPUT="${SD_FICTIONAL_INPUT:-}" \
+  bash "$here/scripts/runtime.sh" "$here" "$@"

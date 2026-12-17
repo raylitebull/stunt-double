@@ -1,0 +1,531 @@
+{
+  "schema": 1,
+  "incident": {
+    "version": 1,
+    "id": "air",
+    "width": 360,
+    "failure": "qr-unreadable",
+    "sequence": [
+      "details",
+      "alert",
+      "fill",
+      "option",
+      "submit"
+    ]
+  },
+  "proposal": {
+    "version": 1,
+    "id": "air",
+    "key": "broad",
+    "width": 360,
+    "steps": [
+      "fill",
+      "submit"
+    ]
+  },
+  "agent": {
+    "harness": "OpenClaw",
+    "version": "2026.12.14",
+    "model": "Qwen3.5 4B · Q4_K_M",
+    "durationMs": 71672,
+    "calls": [
+      {
+        "at": "2026-12-17T14:46:58.382Z",
+        "command": "studio brief",
+        "exit": 0,
+        "keys": [
+          "plain"
+        ]
+      },
+      {
+        "at": "2026-12-17T14:47:05.980Z",
+        "command": "studio explore short",
+        "exit": 0,
+        "keys": [
+          "bell",
+          "wood",
+          "finch",
+          "marlow"
+        ]
+      },
+      {
+        "at": "2026-12-17T14:47:14.293Z",
+        "command": "studio explore shape",
+        "exit": 0,
+        "keys": [
+          "plain",
+          "slim",
+          "broad"
+        ]
+      },
+      {
+        "at": "2026-12-17T14:47:21.891Z",
+        "command": "studio verify broad",
+        "exit": 0
+      },
+      {
+        "at": "2026-12-17T14:47:28.760Z",
+        "command": "studio guard",
+        "exit": 0
+      }
+    ],
+    "samples": [
+      {
+        "key": "plain",
+        "outcome": "qr-readable",
+        "labelPx": 96,
+        "overlapPx": 0
+      },
+      {
+        "key": "bell",
+        "outcome": "qr-readable",
+        "labelPx": 85,
+        "overlapPx": 0
+      },
+      {
+        "key": "wood",
+        "outcome": "qr-readable",
+        "labelPx": 109,
+        "overlapPx": 0
+      },
+      {
+        "key": "finch",
+        "outcome": "qr-readable",
+        "labelPx": 105,
+        "overlapPx": 0
+      },
+      {
+        "key": "marlow",
+        "outcome": "qr-readable",
+        "labelPx": 156,
+        "overlapPx": 0
+      },
+      {
+        "key": "plain",
+        "outcome": "qr-readable",
+        "labelPx": 96,
+        "overlapPx": 0
+      },
+      {
+        "key": "slim",
+        "outcome": "qr-readable",
+        "labelPx": 186,
+        "overlapPx": 0
+      },
+      {
+        "key": "broad",
+        "outcome": "qr-unreadable",
+        "labelPx": 251,
+        "overlapPx": 57
+      }
+    ]
+  },
+  "security": {
+    "backend": "NVIDIA OpenShell",
+    "version": "0.1.12",
+    "vault": {
+      "sandbox": "src-air-b280e965",
+      "sha256": "7a657e99fc14f683c4f8400156f3806a7174d5d38b611d0ef079e097597f94e5",
+      "fileSha256": "89569c229edbe9d35d7127edb15124571355aa700fb69aeccfd3aa5700604a20",
+      "landlock": "hard_requirement",
+      "outboundRules": 0
+    },
+    "stage": {
+      "sandbox": "oc-2fxav0986lwa1spz",
+      "sha256": "b1795b14129de6d5cec42924c84717ad84ec5302d1122439e162e4903dbecd54",
+      "fileSha256": "61d067acb902f445b5d93545f456a9b6f987d1eb2ce3d2ccf605fa030c4522b7",
+      "landlock": "hard_requirement",
+      "outboundRules": 0
+    },
+    "sourceFilesOnStage": false,
+    "probe": {
+      "method": "POST",
+      "url": "https://example.com/upload",
+      "bytes": 0,
+      "exit": 7,
+      "log": "[1797518849.209] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(541) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]"
+    }
+  },
+  "verification": {
+    "control": {
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 96,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    "before": {
+      "outcome": "qr-unreadable",
+      "width": 360,
+      "readers": {
+        "jsQR": false,
+        "zxing": false
+      },
+      "overlap": 57,
+      "textWidth": 251,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    "after": {
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 186,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    "actionsBefore": 5,
+    "reduction": {
+      "keep": [
+        "fill",
+        "submit"
+      ],
+      "trials": [
+        {
+          "drop": "details",
+          "outcome": "qr-unreadable"
+        },
+        {
+          "drop": "alert",
+          "outcome": "qr-unreadable"
+        },
+        {
+          "drop": "fill",
+          "outcome": "incomplete"
+        },
+        {
+          "drop": "option",
+          "outcome": "qr-unreadable"
+        },
+        {
+          "drop": "submit",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    "screen": [
+      {
+        "outcome": "qr-unreadable",
+        "width": 320,
+        "readers": {
+          "jsQR": false,
+          "zxing": false
+        },
+        "overlap": 97,
+        "textWidth": 251,
+        "code": {
+          "x": 190,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      },
+      {
+        "outcome": "qr-unreadable",
+        "width": 340,
+        "readers": {
+          "jsQR": false,
+          "zxing": false
+        },
+        "overlap": 77,
+        "textWidth": 251,
+        "code": {
+          "x": 210,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      },
+      {
+        "outcome": "qr-unreadable",
+        "width": 360,
+        "readers": {
+          "jsQR": false,
+          "zxing": false
+        },
+        "overlap": 57,
+        "textWidth": 251,
+        "code": {
+          "x": 230,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      },
+      {
+        "outcome": "qr-readable",
+        "width": 375,
+        "readers": {
+          "jsQR": true,
+          "zxing": true
+        },
+        "overlap": 42,
+        "textWidth": 251,
+        "code": {
+          "x": 245,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      },
+      {
+        "outcome": "qr-readable",
+        "width": 390,
+        "readers": {
+          "jsQR": true,
+          "zxing": true
+        },
+        "overlap": 27,
+        "textWidth": 251,
+        "code": {
+          "x": 260,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      },
+      {
+        "outcome": "qr-readable",
+        "width": 412,
+        "readers": {
+          "jsQR": true,
+          "zxing": true
+        },
+        "overlap": 5,
+        "textWidth": 251,
+        "code": {
+          "x": 282,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      },
+      {
+        "outcome": "qr-readable",
+        "width": 430,
+        "readers": {
+          "jsQR": true,
+          "zxing": true
+        },
+        "overlap": 0,
+        "textWidth": 251,
+        "code": {
+          "x": 300,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      },
+      {
+        "outcome": "qr-readable",
+        "width": 460,
+        "readers": {
+          "jsQR": true,
+          "zxing": true
+        },
+        "overlap": 0,
+        "textWidth": 251,
+        "code": {
+          "x": 330,
+          "y": 377,
+          "width": 100,
+          "height": 100
+        }
+      }
+    ],
+    "clipFrames": 100,
+    "clipRate": 24
+  },
+  "matrix": [
+    {
+      "key": "plain",
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 96,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "bell",
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 85,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "wood",
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 109,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "finch",
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 105,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "marlow",
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 156,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "slim",
+      "outcome": "qr-readable",
+      "width": 360,
+      "readers": {
+        "jsQR": true,
+        "zxing": true
+      },
+      "overlap": 0,
+      "textWidth": 186,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "broad",
+      "outcome": "qr-unreadable",
+      "width": 360,
+      "readers": {
+        "jsQR": false,
+        "zxing": false
+      },
+      "overlap": 57,
+      "textWidth": 251,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "summit",
+      "outcome": "qr-unreadable",
+      "width": 360,
+      "readers": {
+        "jsQR": false,
+        "zxing": false
+      },
+      "overlap": 54,
+      "textWidth": 248,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    },
+    {
+      "key": "peak",
+      "outcome": "qr-unreadable",
+      "width": 360,
+      "readers": {
+        "jsQR": false,
+        "zxing": false
+      },
+      "overlap": 100,
+      "textWidth": 304,
+      "code": {
+        "x": 230,
+        "y": 377,
+        "width": 100,
+        "height": 100
+      }
+    }
+  ],
+  "handoff": {
+    "bytes": 483292,
+    "sha256": "67fed107e2e2ae2cfd23e72ce2f753e0b25c205e21d60930d6d2cb9cd8287592",
+    "files": {
+      "recipe.json": "15126c9f39762c15409c93cd384343b025ee217bf2a73df4c0e7c595a544e4d3",
+      "verification.json": "7ec8ecea65a0b2f20a69fd15dc354252743660c513ae5ec3a4d983ac7be87847",
+      "replay.html": "e5808e84898d96072741e234418c44fb5b4d5816142af9a463f975e43513c7dd",
+      "regression.mjs": "86259e9c68040b7e992f8df6487c1d429453dcc4945a1332bb18d54ea037d880",
+      "replay.mp4": "59bfeb695a0a2b8abd4cfe28f12c694ceaca18152e540d90ad0bd52556454e7e",
+      "broken.png": "7734082286af90ba568dd215f1ab5f160a997f5ec14da08673d0133b401750eb",
+      "repaired.png": "4a96ee0f9f10a0c105f4346fc5759a01c01b23c6d8f3f1d0c98270426d82c798",
+      "README.md": "087ef21f7825da639a2fe96d5838d65eb3c8b693bd952202639bcd42b40cdfbc",
+      "package.json": "d1694079a444e65b8d8cdcb6c0fc7772dd864f96103de4e094d388edb542cb2c",
+      "THIRD-PARTY.txt": "18672f9874ffccfeb87c69c60b93d363f5c5e60ace2be897c7d12f21b28eaa0b"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "shop",
+  "change": "One letter in the mock trace, same MP4",
+  "source": "samples/shop.mp4",
+  "trace": {
+    "id": "shop",
+    "width": 360,
+    "value": "nia+snox@sample.test",
+    "sequence": [
+      "details",
+      "alert",
+      "fill",
+      "option",
+      "submit"
+    ]
+  },
+  "agentStarted": false,
+  "exported": false,
+  "lines": [
+    "15:50:01 [01] Preparing the source room src-shop-ab65371a",
+    "15:50:02 Both source files verified in the source sandbox.",
+    "No handoff. The source room rejected the recording or trace.",
+    "15:50:03 Stopped src-shop-ab65371a"
+  ]
+}

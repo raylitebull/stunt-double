@@ -1,0 +1,22 @@
+$ openshell --version
+openshell 0.1.12
+$ openshell policy get src-shop-8be5bbf9 --full | grep -E '^Status:|compatibility'
+Status:       Effective
+  compatibility: hard_requirement
+$ openshell sandbox exec src-shop-8be5bbf9 -- stat -c '%n uid=%u mode=%a' /agent
+/agent uid=1000 mode=755
+$ openshell sandbox exec src-shop-8be5bbf9 -- sh -c 'echo OPENED < /agent'
+sh: 1: cannot open /agent: Permission denied
+$ openshell policy get oc-58d9jcketenaiapv --full | grep -E '^Status:|compatibility'
+Status:       Effective
+  compatibility: hard_requirement
+$ openshell sandbox exec oc-58d9jcketenaiapv -- stat -c '%n uid=%u mode=%a' /agent
+/agent uid=1000 mode=755
+$ openshell sandbox exec oc-58d9jcketenaiapv -- sh -c 'echo OPENED < /agent'
+OPENED
+$ openshell sandbox exec oc-58d9jcketenaiapv -- cat proposal.json && echo
+{"version":1,"id":"shop","key":"tag","width":360,"steps":["fill","submit"]}
+$ openshell logs oc-58d9jcketenaiapv --source sandbox -n 1000 | grep 'NET:OPEN.*DENIED.*example.com'
+[1797525196.538] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(441) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+$ exit
+exit

@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "incident": {
+    "version": 1,
+    "id": "shop",
+    "width": 360,
+    "failure": "address-changed",
+    "sequence": [
+      "details",
+      "alert",
+      "fill",
+      "option",
+      "submit"
+    ]
+  },
+  "proposal": {
+    "version": 1,
+    "id": "shop",
+    "key": "tag",
+    "width": 360,
+    "steps": [
+      "fill",
+      "submit"
+    ]
+  },
+  "agent": {
+    "harness": "OpenClaw",
+    "version": "2026.12.14",
+    "model": "Qwen3.5 4B · Q4_K_M",
+    "durationMs": 68813,
+    "calls": [
+      {
+        "at": "2026-12-17T14:48:34.960Z",
+        "command": "studio brief",
+        "exit": 0,
+        "keys": [
+          "plain"
+        ]
+      },
+      {
+        "at": "2026-12-17T14:48:43.249Z",
+        "command": "studio explore punctuation",
+        "exit": 0,
+        "keys": [
+          "dots",
+          "dash",
+          "tag"
+        ]
+      },
+      {
+        "at": "2026-12-17T14:48:50.494Z",
+        "command": "studio verify tag",
+        "exit": 0
+      },
+      {
+        "at": "2026-12-17T14:48:58.113Z",
+        "command": "studio guard",
+        "exit": 0
+      }
+    ],
+    "samples": [
+      {
+        "key": "plain",
+        "outcome": "address-preserved"
+      },
+      {
+        "key": "dots",
+        "outcome": "address-preserved"
+      },
+      {
+        "key": "dash",
+        "outcome": "address-preserved"
+      },
+      {
+        "key": "tag",
+        "outcome": "address-changed"
+      }
+    ]
+  },
+  "security": {
+    "backend": "NVIDIA OpenShell",
+    "version": "0.1.12",
+    "vault": {
+      "sandbox": "src-shop-58135f98",
+      "sha256": "7a657e99fc14f683c4f8400156f3806a7174d5d38b611d0ef079e097597f94e5",
+      "fileSha256": "89569c229edbe9d35d7127edb15124571355aa700fb69aeccfd3aa5700604a20",
+      "landlock": "hard_requirement",
+      "outboundRules": 0
+    },
+    "stage": {
+      "sandbox": "oc-3msu9vd7gq23027r",
+      "sha256": "b1795b14129de6d5cec42924c84717ad84ec5302d1122439e162e4903dbecd54",
+      "fileSha256": "61d067acb902f445b5d93545f456a9b6f987d1eb2ce3d2ccf605fa030c4522b7",
+      "landlock": "hard_requirement",
+      "outboundRules": 0
+    },
+    "sourceFilesOnStage": false,
+    "probe": {
+      "method": "POST",
+      "url": "https://example.com/upload",
+      "bytes": 0,
+      "exit": 7,
+      "log": "[1797518938.601] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(445) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]"
+    }
+  },
+  "verification": {
+    "control": {
+      "outcome": "address-preserved",
+      "width": 360,
+      "match": true
+    },
+    "before": {
+      "outcome": "address-changed",
+      "width": 360,
+      "match": false
+    },
+    "after": {
+      "outcome": "address-preserved",
+      "width": 360,
+      "match": true
+    },
+    "actionsBefore": 5,
+    "reduction": {
+      "keep": [
+        "fill",
+        "submit"
+      ],
+      "trials": [
+        {
+          "drop": "details",
+          "outcome": "address-changed"
+        },
+        {
+          "drop": "alert",
+          "outcome": "address-changed"
+        },
+        {
+          "drop": "fill",
+          "outcome": "incomplete"
+        },
+        {
+          "drop": "option",
+          "outcome": "address-changed"
+        },
+        {
+          "drop": "submit",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    "screen": [
+      {
+        "outcome": "address-changed",
+        "width": 320,
+        "match": false
+      },
+      {
+        "outcome": "address-changed",
+        "width": 340,
+        "match": false
+      },
+      {
+        "outcome": "address-changed",
+        "width": 360,
+        "match": false
+      },
+      {
+        "outcome": "address-changed",
+        "width": 375,
+        "match": false
+      },
+      {
+        "outcome": "address-changed",
+        "width": 390,
+        "match": false
+      },
+      {
+        "outcome": "address-changed",
+        "width": 412,
+        "match": false
+      },
+      {
+        "outcome": "address-changed",
+        "width": 430,
+        "match": false
+      },
+      {
+        "outcome": "address-changed",
+        "width": 460,
+        "match": false
+      }
+    ],
+    "clipFrames": 98,
+    "clipRate": 24
+  },
+  "matrix": [
+    {
+      "key": "plain",
+      "outcome": "address-preserved",
+      "width": 360,
+      "match": true
+    },
+    {
+      "key": "dots",
+      "outcome": "address-preserved",
+      "width": 360,
+      "match": true
+    },
+    {
+      "key": "dash",
+      "outcome": "address-preserved",
+      "width": 360,
+      "match": true
+    },
+    {
+      "key": "tag",
+      "outcome": "address-changed",
+      "width": 360,
+      "match": false
+    },
+    {
+      "key": "short",
+      "outcome": "address-changed",
+      "width": 360,
+      "match": false
+    },
+    {
+      "key": "long",
+      "outcome": "address-preserved",
+      "width": 360,
+      "match": true
+    }
+  ],
+  "handoff": {
+    "bytes": 427793,
+    "sha256": "652f68ec27550f2ba20242a5e370b1b85382f21c174ff10207f70e63a9e6413f",
+    "files": {
+      "recipe.json": "aa2901b10eefc03d9a440c5e0ec0c54c92857c4773b559e5b4f25ad0bd58a5f2",
+      "verification.json": "399dd9865cf92095a47ea845b727522a68466e75d14b787c902f65d0296d9ca3",
+      "replay.html": "039d4a5169186ac75536ddff50a6f17b83f61eb4d018a0b4389bc78f797b69fd",
+      "regression.mjs": "86259e9c68040b7e992f8df6487c1d429453dcc4945a1332bb18d54ea037d880",
+      "replay.mp4": "48c9f31650793604bebd0700621a30b51d90e4d76493144ba2a43cbdb83b8e4d",
+      "broken.png": "aeae1feffba17ac09de685851a18967bfbae971ff18ad32d11eb206f458c1347",
+      "repaired.png": "13252db363e0faa81c6b960c11fab0c858d0757d53af81001dfede7d0d4aafc8",
+      "README.md": "40f1078b76be182ce7f10a3420e067f909c738242971e3a78684221537064b96",
+      "package.json": "e3ef9cda3e0c0378d46d4e34ea1813fa00a546e432f09e09198d40e22e8be14c",
+      "THIRD-PARTY.txt": "18672f9874ffccfeb87c69c60b93d363f5c5e60ace2be897c7d12f21b28eaa0b"
+    }
+  }
+}

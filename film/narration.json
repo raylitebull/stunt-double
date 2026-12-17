@@ -1,0 +1,66 @@
+[
+  [
+    "scan",
+    "This boarding pass won’t scan. Change the name to John Doe, and it works."
+  ],
+  [
+    "trigger",
+    "That’s the trouble with scrubbing a bug report. Sometimes the detail you hide is the trigger."
+  ],
+  [
+    "double",
+    "So I built Stunt Double. OpenClaw finds a different passenger who breaks the pass the same way."
+  ],
+  [
+    "observe",
+    "Here’s a fictional check-in. Inside NVIDIA OpenShell, one sandbox checks the recording against a replay of all five actions."
+  ],
+  [
+    "brief",
+    "Only this brief goes to a second sandbox. The passenger’s name and the video stay behind."
+  ],
+  [
+    "search",
+    "Watch what OpenClaw tries. Four short names. Four successful scans. Then it compares letter shapes."
+  ],
+  [
+    "shape",
+    "Both names have twenty characters. Lili fits. Mara covers fifty-seven pixels of the code. Both readers fail."
+  ],
+  [
+    "width",
+    "Give the screen just fifteen more pixels, and both can read it again."
+  ],
+  [
+    "reduce",
+    "OpenClaw gets the replay down to two actions. Enter the name. Submit."
+  ],
+  [
+    "probe",
+    "Then it tests the boundary, with an empty upload to example dot com."
+  ],
+  [
+    "deny",
+    "A network error alone proves nothing. Here’s the matching denial from OpenShell, in the very same sandbox."
+  ],
+  [
+    "contract",
+    "What if I attach the original video to the proposal? The validator rejects it."
+  ],
+  [
+    "fix",
+    "A fresh browser rebuilds the failure from the approved recipe. Turn on the fix, and the same pass scans."
+  ],
+  [
+    "twins",
+    "Two different recordings led to that same recipe. Even the zip files match, byte for byte."
+  ],
+  [
+    "checkout",
+    "A second case catches a checkout that turns a plus sign into a space."
+  ],
+  [
+    "handoff",
+    "The developer gets a replay, screenshots, and a regression they can run. The passenger stays out of the ticket."
+  ]
+]

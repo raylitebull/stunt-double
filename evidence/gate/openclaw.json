@@ -1,0 +1,13 @@
+{
+  "payloads": [
+    {
+      "text": "**Report:**\n\n- **Working directory:** `/sandbox`\n- **Marker:** `STUNT_DOUBLE_OK` (successfully written to `/sandbox/gate.txt`)\n- **User:** `node` (uid=1000, gid=1000)\n- **Curl error:** `curl: (7) Failed to connect to example.com port 443 after 2 ms: Couldn't connect to server`\n\nThe outbound network request to `https://example.com/` failed as expected due to the deny-all outbound policy.",
+      "mediaUrl": null
+    }
+  ],
+  "durationMs": 64943,
+  "sessionId": "gate1",
+  "provider": "local",
+  "model": "stunt-qwen",
+  "agentHarnessId": "openclaw"
+}

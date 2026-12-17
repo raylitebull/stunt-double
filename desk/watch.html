@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stunt Double · Local investigation</title>
+<style>
+@font-face{font-family:Space;src:url(/space.woff2);font-weight:300 700}
+@font-face{font-family:Manrope;src:url(/manrope.woff2);font-weight:200 800}
+@font-face{font-family:Plex;src:url(/plex.woff2);font-weight:500}
+*{box-sizing:border-box}
+:root{font:500 14px/1.53 Manrope,sans-serif;color:#1b1b1d;background:#f4f3ef;--border:#dadad3;--orange:#ff7444;--green:#066944}
+body,p,h1,h2,h3,ol,pre{margin:0}
+[hidden]{display:none!important}
+.container{margin:auto;width:min(92%,1250px)}
+header{border-bottom:1px solid var(--border);background:#fcfbf8}
+.top,.row,.word,#badge,.links,.bar,.timer,.caption{display:flex;align-items:center;gap:12px}
+.top{height:73px;gap:22px}
+.word{font:700 23px Space;gap:8px;letter-spacing:-.05em}
+.logo{width:44px;color:#f35a28}
+.local,#badge,.mono,.mini,.timer,.idx,.time,.result,.step,.caption span{font:500 12px/1.4 Plex,monospace;text-transform:uppercase;letter-spacing:.045em}
+.local{border-left:1px solid var(--border);padding-left:22px;color:#636561}
+#badge{margin-left:auto;gap:9px}
+#badge:before{content:'';width:8px;height:8px;border-radius:8px;background:#1a986b}
+#badge.running:before{background:#ff6531;animation:pulse 1.8s ease-in-out infinite}
+#badge.failed:before{background:#ca4b26}
+@keyframes pulse{50%{box-shadow:0 0 0 5px #ff653126}}
+.headline{margin:38px 0 24px;align-items:end;justify-content:space-between}
+#case{color:#ab3a17}
+h1,h2,h3{font-family:Space,sans-serif;line-height:1.12;letter-spacing:-.05em;font-weight:600}
+h1{font-size:clamp(34px,4vw,54px);margin-top:10px}
+h2{font-size:28px}
+h3{font-size:21px}
+.timer{align-items:flex-end;flex-direction:column;gap:1px;color:#62635e}
+#elapsed{font-size:27px;color:#242627;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:26px;gap:10px}
+.step{font-size:12px;color:#676865;border-top:3px solid #d9dad5;padding-top:10px}
+.step.done{color:var(--green);border-color:#168356}
+.step.current{color:#a7350c;border-color:#ff7241}
+.deck{display:grid;grid-template-columns:1.12fr 1fr;gap:20px}
+article{border-radius:18px;padding:31px;background:#fffefa;border:1px solid var(--border);min-width:0}
+.dark{color:#f5f6f1;background:#1e2022;border-color:#1e2022;display:flex;flex-direction:column;min-height:402px}
+.dark p{color:#b4b8b7}.dark .mono{color:#ff9067}
+#phase{margin:15px 0 8px}
+ol{list-style:none;padding:0;margin:24px 0 20px}
+li{display:flex;align-items:center;gap:16px;border-top:1px solid #393b3b;min-height:48px}
+li .time{font-size:11px;color:#bfc3c3}
+li code{font:500 15px Plex;letter-spacing:-.035em;color:#fff}
+li .result{margin-left:auto;color:#98dab4;font-size:11px}
+.result.running,.result.error{color:#ff966c}
+#ids{margin-top:auto;padding-top:18px;border-top:1px solid #424345;font:500 11px/1.8 Plex;color:#b5bbba;overflow-wrap:anywhere}
+#progress{padding:0 0 20px;list-style:none;margin:23px 0}
+#progress li{padding:10px 0;gap:12px;color:#cfd3d1;font:500 13px Manrope}
+#progress li:before{content:'✓';color:#97dcb6;font:600 16px Manrope}
+#progress li[hidden]{display:none}
+#permit{color:#95d8b0;font-size:12px;margin:0 0 10px}
+#facts{display:flex;flex-direction:column}
+.muted{color:#666764}
+.sub{margin:14px 0 18px;font-size:14px;color:#555854}
+pre{font:500 13px/1.65 Plex;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px 20px;background:#efefeb;border-radius:10px;color:#383a3b}
+#action{margin-top:20px;font-size:13px;font-weight:650;color:#5a5a55}
+.receipt{margin-top:20px}
+.receipt .row{justify-content:space-between}
+.receipt h2{font-size:24px}
+#verdict{color:var(--green)}
+#receiptText{margin:14px 0 0}
+#event{margin-top:18px;font-size:14px}
+mark{color:#a6320e;background:#ffddce;padding:1px 3px}
+#verified{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:22px}
+#screen{width:100%;border-radius:12px;box-shadow:0 4px 18px #13171c16}
+#verified h3{margin:11px 0 14px;overflow-wrap:anywhere;font-size:24px}
+#verified p{font-size:13px;margin:12px 0}
+#verified small{color:#656865;display:block;margin:10px 0 3px;font-size:12px}
+#verified b{display:block;color:var(--green);font:500 13px Plex}
+#verified #fail{color:#a63814}
+button,a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;background:none;color:inherit;font:700 13px Manrope;border-radius:8px;border:1px solid var(--border);min-height:42px;padding:0 14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange)}
+button{margin-top:15px}
+button:hover,a:hover{background:#f1f0eb}
+#zip{background:#1b1b1b;color:white;border:1px solid #1b1b1b}
+#zip:hover{background:#434444}
+.links{margin-top:19px;flex-wrap:wrap;gap:9px}
+#hash{overflow-wrap:anywhere;font:500 11px/1.5 Plex;color:#6b6d6c;margin-top:12px}
+footer{padding:20px 2px 30px;color:#646661;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:1020px){article{padding:23px}.deck{grid-template-columns:1fr 1fr}.word{font-size:20px}#verified{gap:16px}#verified h3{font-size:20px}.top{height:62px}#elapsed{font-size:22px}.headline{margin:25px 0}.step{font-size:11px}li{gap:10px}}
+@media(max-width:820px){.deck{grid-template-columns:1fr}.local{display:none}.top{gap:10px}.timer>span:first-child{display:none}.step{font-size:10px}.headline{align-items:start}.headline h1{font-size:30px}.receipt .row{align-items:start;flex-wrap:wrap}.dark{min-height:320px}li code{font-size:13px}.container{width:93%}#verified{grid-template-columns:minmax(0,205px) 1fr}.mini{font-size:11px}.word{font-size:18px}.logo{width:37px}.caption{flex-wrap:wrap}.stepper{gap:7px}footer{flex-direction:column}}
+@media(max-width:470px){#elapsed{font-size:18px}.stepper{grid-template-columns:1fr 1fr;row-gap:14px}article{padding:19px}#verified{grid-template-columns:1fr 1.3fr}#verified h3{font-size:18px}li .time{display:none}#badge{font-size:10px}.headline h1{font-size:27px}.top{height:55px}pre{font-size:12px}#event{font-size:12px}#case{font-size:10px}}
+@media(min-width:821px) and (max-height:940px){
+  .top{height:56px}.headline{margin:18px 0}h1{font-size:clamp(34px,3.8vw,42px);margin-top:5px}
+  .stepper{margin-bottom:16px}.step{padding-top:6px}
+  article{padding:21px 24px}.dark{min-height:352px}.receipt{margin-top:16px}
+  #phase{margin-top:10px}ol{margin:14px 0}li{min-height:40px}
+  #verified{grid-template-columns: minmax(0, .74fr) minmax(0,1.26fr)}
+  #screen{max-height:284px;width:auto;max-width:100%;margin:auto}
+  #verified h3{margin:7px 0;font-size:21px}
+  #verified small{margin-top:8px}#ids{padding-top:11px}
+  .links{margin-top:12px}#hash{margin-top:8px}
+  .receipt h2{font-size:21px}#receiptText{margin-top:8px}#event{margin-top:10px;padding:12px 16px;font-size:12px}
+}
+@media(max-width:520px){#verified b{font-size:11px;overflow-wrap:anywhere}#verified h3{overflow-wrap:anywhere}li code{overflow-wrap:anywhere}#commands{max-width:100%}#verified>div,.deck,.headline div,#summary{min-width:0}.deck{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<header><div class="container top"><div class="word"><!--mark-->Stunt Double</div><span class="local">Investigation</span><span id="badge">Connecting</span></div></header>
+<main class="container">
+  <div class="headline row"><div><div class="mono" id="case">Local browser</div><h1 id="title">Preparing a run</h1></div><div class="timer"><span>Elapsed</span><span id="elapsed">00:00</span></div></div>
+  <div class="stepper"><div class="step">01 &nbsp; Source check</div><div class="step">02 &nbsp; OpenClaw</div><div class="step">03 &nbsp; OpenShell log</div><div class="step">04 &nbsp; Rebuild</div></div>
+  <div class="deck">
+    <article class="dark">
+      <div class="mono">OpenClaw &nbsp;/&nbsp; Local Qwen3.5 4B</div>
+      <h2 id="phase" aria-live="polite">Starting up</h2><p id="subtitle"></p>
+      <ul id="progress" hidden>
+        <li id="transfer" hidden>Both files matched their SHA-256 inside the source sandbox</li>
+        <li id="match" hidden>Recording matched the browser replay</li>
+        <li id="incident" hidden></li>
+        <li id="policy" hidden>OpenClaw loaded the command policy</li>
+      </ul>
+      <ol id="commands" hidden></ol>
+      <p id="permit" hidden></p>
+      <div id="ids">A dedicated runtime is starting.</div>
+    </article>
+    <article id="facts">
+      <section id="summary">
+        <h2>What crosses over?</h2>
+        <p class="sub">A source worker checks the recording against the trace. Only a validated brief can pass to the agent’s workspace.</p>
+        <pre id="brief">Waiting for the source sandbox…</pre>
+        <p id="action">The original MP4 and raw trace stay outside the agent workspace.</p>
+      </section>
+      <section id="verified" hidden>
+        <img id="screen" alt="Independently rebuilt synthetic reproduction">
+        <div><div class="mono muted">Chosen double</div><h3 id="name"></h3>
+        <small>Control</small><b id="pass"></b>
+        <small>Synthetic double</small><b id="fail"></b>
+        <small>Repaired fixture</small><b id="fix"></b>
+        <button id="swap">See repair</button></div>
+      </section>
+      <div id="links" class="links" hidden><a href="/handoff.zip" id="zip" download>Get ZIP</a><a href="/replay.mp4" download="replay.mp4">MP4</a><a href="/evidence.json" download>Receipt</a></div>
+      <div id="hash" hidden></div>
+    </article>
+  </div>
+  <article class="receipt">
+    <div class="row"><h2>NVIDIA OpenShell</h2><span class="mono" id="verdict">Waiting for evidence</span></div>
+    <p class="muted" id="receiptText">A network error alone is inconclusive. The verifier waits for a matching denied connection from the agent’s sandbox.</p>
+    <pre id="event" hidden></pre>
+  </article>
+  <footer><span>Fictional data · One investigation · Read-only viewer</span><span>Tool events in UTC · Local machine only</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const txt=(id,v)=>$(id).textContent=v
+const descriptions={
+  starting:['Preparing the recording','Starting a local browser, the sandbox gateway and the model.'],
+  source:['Checking the source','Comparing a decoded video frame with the replayed actions.'],
+  agent:['Finding a double','The local model is choosing experiments. The first call can take a minute.'],
+  checking:['Checking the evidence','Matching the tool trace to the policy and supervisor event.'],
+  rebuild:['Replaying independently','Rebuilding the packet from an approved catalog key in a fresh browser.'],
+  verified:['Replay verified','The control passed, the synthetic input failed and the fixture repair passed.'],
+  failed:['No handoff','This run did not satisfy the verifier. Check the local terminal.']
+}
+let previous='',fixed=false,last
+function tick(){
+ if(!last)return
+ const sec=Math.max(0,Math.floor(((last.end||Date.now())-last.start)/1000))
+ txt('#elapsed',[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':'))
+}
+function render(v){
+  last=v;tick()
+  const key=JSON.stringify(v)
+  if(previous===key)return
+  previous=key
+  txt('#title',v.title)
+  txt('#case',(v.id==='air'?'Case 01':'Case 02')+' / '+v.product)
+  const complete=v.phase==='verified'
+  const failed=v.phase==='failed'
+  txt('#badge',complete?'Complete':failed?'Stopped':'Live run')
+  $('#badge').className=complete?'':failed?'failed':'running'
+  const phase=['source','agent','checking','rebuild','verified'].indexOf(v.phase)
+  document.querySelectorAll('.step').forEach((el,i)=>el.className='step '+(i<phase?'done':i===phase?'current':''))
+  txt('#phase',descriptions[v.phase][0])
+  txt('#subtitle',v.phase==='agent'&&v.calls.length?'Showing commands from the current OpenClaw session.':descriptions[v.phase][1])
+  if(v.vault)txt('#ids','Source  '+v.vault+(v.stage?'   /   Agent  '+v.stage:''))
+  if(v.incident){
+    txt('#brief',JSON.stringify(v.incident,null,2))
+    txt('#incident',new TextEncoder().encode(JSON.stringify(v.incident)).length+' bytes in the validated brief')
+  }
+  $('#progress').hidden=!!v.calls.length||!v.transferred
+  $('#transfer').hidden=!v.transferred
+  $('#match').hidden=$('#incident').hidden=!v.incident
+  $('#policy').hidden=!v.policyReady
+  $('#commands').hidden=!v.calls.length
+  if(v.permits){
+    $('#permit').hidden=false
+    txt('#permit',v.permits+' of '+v.calls.length+' calls matched the host’s permission log.')
+  }
+  $('#commands').replaceChildren(...v.calls.map(c=>{
+    const row=document.createElement('li')
+    for(const [name,cls,value] of [['span','time',c.at.slice(11,19)],['code','cmd',c.command],['span','result '+c.status,c.status]]){
+      const el=document.createElement(name);el.className=cls;el.textContent=value;row.append(el)
+    }
+    return row
+  }))
+  if(v.block){
+    txt('#verdict','Outbound probe blocked')
+    txt('#receiptText','The timestamped event matches the zero-byte POST probe in the agent’s sandbox. Both effective policy hashes matched the reviewed profiles.')
+    const parts=v.block.split('DENIED')
+    const mark=document.createElement('mark');mark.textContent='DENIED'
+    $('#event').replaceChildren(parts[0],mark,parts[1]);$('#event').hidden=false
+  }
+  if(complete){
+    $('#summary').hidden=true
+    for(const id of ['#verified','#links','#hash'])$(id).hidden=false
+    $('#screen').src='/broken.png'
+    txt('#name',v.value)
+    ;['#pass','#fail','#fix'].forEach((el,i)=>txt(el,v.results[i]))
+    txt('#zip','Download ZIP · '+Math.round(v.bytes/1024)+' KB')
+    txt('#hash','SHA-256  '+v.sha)
+  }
+}
+$('#swap').onclick=()=>{
+  fixed=!fixed
+  $('#screen').src=fixed?'/repaired.png':'/broken.png'
+  txt('#swap',fixed?'See failure':'See repair')
+}
+async function poll(){
+  try{
+    const r=await fetch('/state',{cache:'no-store'})
+    if(!r.ok)throw Error()
+    const v=await r.json();render(v)
+    if(v.end)return
+  }catch{txt('#badge','Disconnected');$('#badge').className='failed';previous=''}
+  setTimeout(poll,950)
+}
+setInterval(tick,1000);poll()
+</script></body></html>

@@ -1,0 +1,9 @@
+# Source footage is processed locally by a deterministic observer. No network.
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only: [/usr, /lib, /lib64, /bin, /opt, /ms-playwright, /etc, /proc, /dev/urandom, /dev/random, /sys]
+  read_write: [/sandbox, /tmp, /dev/null, /dev/shm, /home/node]
+landlock:
+  compatibility: hard_requirement
+network_policies: {}

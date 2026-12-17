@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.mp4 binary
+*.webm binary
+*.png binary
+*.woff2 binary
+*.webp binary
+*.jpg binary
+*.zip binary
+*.wav binary
+*.mp3 binary

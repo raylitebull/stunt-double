@@ -1,0 +1,30 @@
+Version:      1
+Hash:         6aa574f315399a283b9972c728c4a481619c6999f39fa79a1ba996f6adc27497
+Status:       Effective
+Source:       sandbox
+Config rev:   8242893476235543185
+---
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /lib64
+    - /bin
+    - /opt
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /dev/random
+    - /sys
+    - /var/log
+  read_write:
+    - /sandbox
+    - /agent
+    - /tmp
+    - /dev/null
+    - /dev/shm
+    - /home/sandbox
+landlock:
+  compatibility: hard_requirement

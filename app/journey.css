@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:host{display:block;color-scheme:light;isolation:isolate;text-align:left}
+main{--blue:#1845dc;--base:#eaf0fb;--fg:#101c40;color:var(--fg);background:var(--base);height:620px;overflow:hidden;font:500 14px/1.35 Manrope,sans-serif;letter-spacing:0;padding:0 16px}
+h1,h2,p{margin:0} header,.brand,.kicker,.route,.info,.strip,.identity,.choice,.product,button{display:flex;align-items:center}
+header{height:68px;justify-content:space-between;color:var(--blue);padding:0 4px}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.7px;gap:6px}
+header>span,.kicker,.strip,small,.notice{font-family:Plex,monospace;font-size:11px;letter-spacing:.55px;font-weight:500}
+h1{font-size:26px;letter-spacing:-1px;margin:9px 4px 18px;font-weight:800}
+article,.sheet{border-radius:18px;background:white;box-shadow:0 4px 8px #1a336207,0 12px 30px #1a33620c;overflow:hidden}
+.sky,.summary{background:var(--blue);color:white;position:relative;padding:20px}
+.sky>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kicker,.info,.strip{justify-content:space-between}
+.kicker{margin:0 0 15px;opacity:.92}
+.route{gap:9px}
+.route>div:last-child{text-align:right}
+.route>div{display:grid;min-width:76px}
+.route b{font-size:40px;line-height:1.04;font-weight:800;letter-spacing:-2px}
+.route span{margin-top:5px;font-weight:600;font-size:13px}
+.route>svg{width:26px;height:26px;flex-shrink:0;margin-top:-18px}
+.route i{border-top:1px dashed #ffffffab;flex:1;margin-top:-18px}
+.info{padding:21px 20px 20px}
+small{display:block;color:#54617a}
+.info b{display:block;font-size:23px;margin-top:3px;letter-spacing:-.65px;font-weight:800}
+.info div:last-child{text-align:right}
+.perforation{position:relative;margin:0 12px;border-top:1.5px dashed #ccd1d9}
+.perforation:before,.perforation:after{background:var(--base);content:'';position:absolute;top:-11px;width:22px;height:22px;border-radius:50%}
+.perforation:before{left:-23px}.perforation:after{right:-23px}
+.identity{position:relative;margin:0 20px;height:144px}
+.qr{width:100px;height:100px;position:absolute;right:-6px;top:22px;z-index:0}
+.text{position:relative;z-index:1}
+.name{white-space:nowrap;display:block;width:max-content;text-transform:uppercase;letter-spacing:-.55px;font:800 19px/32px Manrope,sans-serif;margin:3px 0 5px;padding-right:6px;background:white}
+/* Fix: reserve the code's width and let long labels wrap inside the remainder. */
+.fixed .text{width:calc(100% - 102px)}
+.fixed .name{width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.1;font-size:17px}
+.strip{font-size:10px;padding:14px 20px;gap:4px;color:var(--blue);border-top:1px solid #e8ebf3}
+.strip svg{width:16px;height:16px}
+.strip span:last-child{margin-left:auto}
+.notice{text-align:center;color:#5a6a87;margin-top:22px;letter-spacing:0;font:600 13px Manrope,sans-serif}
+details,form{padding:0 20px}
+details{padding-block:14px;border-bottom:1px solid #e1e4ee;color:var(--blue);font-weight:700}
+details p{font-size:12px;margin:6px 0 0;color:var(--fg)}
+summary,button,.choice,input[type=checkbox]{cursor:pointer}
+form{padding-block:16px 21px}
+form>label:first-child{font-weight:800}
+input{display:block;width:100%;border:1px solid #acb6c7;border-radius:7px;background:#fff;color:var(--fg);padding:10px 12px;font:600 15px Manrope,sans-serif;margin:7px 0 14px;accent-color:var(--blue)}
+input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.choice{gap:9px;font-size:13px;padding-block:5px}
+.choice input{width:16px;height:16px;margin:0}
+button{border:none;margin-top:16px;background:var(--blue);color:white;justify-content:space-between;padding:11px 15px;width:100%;border-radius:8px;font:700 15px Manrope,sans-serif}
+button span{font-size:20px}
+.shop{--base:#f1eee5;--blue:#164b3c;--fg:#183d30}
+.shop h1,.shop .brand,.shop h2,.product b{font-family:Display,serif;font-weight:400}
+.shop .brand{font-size:23px}
+.shop h1{font-size:29px;font-weight:500}
+.shop .summary{padding:0;background:#fff;color:var(--fg)}
+.product{gap:12px;padding:16px;border-bottom:1px solid #e0dfd6}
+.product>div{border-radius:9px;background:#e5b454;width:31%;height:76px;display:grid;place-items:center}
+.product svg{width:100%;height:100%}
+.product b{font-size:17px}
+.product span{display:block;margin-top:4px;font-size:11px}
+.product strong{margin-left:auto}
+.receipt .state{display:grid;justify-items:center;gap:7px;padding:20px 14px;text-align:center;border-bottom:1px dashed #d1d1c9}
+.state>b{font:800 28px Manrope,sans-serif;color:#b83816;background:#fce5d8;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.state.good>b{color:#246448;background:#dcf4cf}
+.state h2{font-size:27px;font-weight:500}
+.state p{font-size:12px}
+.pair{padding:17px 20px 21px}
+.pair strong{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin-top:3px}
+.pair .different{color:#b83816}
+.pair small:not(:first-child){margin-top:14px}
+.shop .strip{border-color:#e0dfd6}

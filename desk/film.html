@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' data:; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Stunt Double · Watch the demo</title>
+<meta name="description" content="Watch OpenClaw find a synthetic reproduction of a broken boarding pass in NVIDIA OpenShell. Includes the 98-second film and a continuous run.">
+<style>
+/* fonts */
+*{box-sizing:border-box}
+:root{--ink:#1b1b1d;--paper:#f4f3ef;--line:#dcdcd5;--hot:#fa6432;--rust:#aa370f;--mono:Plex,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 14px/1.5 Manrope,sans-serif}
+h1,h2,p,ol{margin:0}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+a{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+button{border:0;background:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+[hidden]{display:none!important}
+.wrap{width:min(93%,1460px);margin:auto}
+header{background:#fcfbf8;border-bottom:1px solid var(--line)}
+.row,.brand,.switcher,.meta{display:flex;align-items:center;gap:16px;justify-content:space-between}
+header .row{height:73px}
+.logo{width:44px;height:32px;color:#f35a28}
+.brand{font:700 23px Space,sans-serif;letter-spacing:-.05em;gap:8px}
+.cta{background:var(--ink);color:#fff;padding:0 16px;height:42px;border-radius:9px}
+.cta:hover{background:#3a3b3d}
+.intro{margin:36px 0 25px;align-items:flex-end}
+.label,time,.index{font:500 12px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.label{color:var(--rust)}
+h1,h2{font-family:Space,sans-serif;font-weight:600;line-height:1.07;letter-spacing:-.05em}
+h1{font-size:clamp(34px,3.35vw,52px);margin-top:8px}
+h2{font-size:24px}
+.switcher{background:#e8e7e1;padding:4px;gap:3px;border-radius:12px}
+.switcher button{padding:10px 16px;font-weight:700;font-size:13px;border-radius:9px;color:#565653}
+.switcher button[aria-pressed=true]{background:#fffefa;box-shadow:0 1px 5px #23241d14;color:var(--ink)}
+.switcher button span{font:500 11px var(--mono);margin-left:7px;letter-spacing:-.02em;color:#686b67}
+.content{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24vw,365px);gap:20px;align-items:stretch}
+.frame{background:#1b1d1f;position:relative;overflow:hidden;border-radius:18px;display:grid;align-items:center}
+video{background:#1b1d1f;display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:76vh}
+#play{position:absolute;inset:0;display:grid;place-items:center}
+#play span{display:grid;place-items:center;background:var(--hot);border-radius:50%;width:82px;height:82px;box-shadow:0 6px 26px #0005,inset 0 0 0 1px #fff3;transition:transform .2s}
+#play:hover span{transform:scale(1.07)}
+#play svg{width:37px;height:37px;margin-left:4px;fill:#181a1b}
+aside{background:#fffefa;padding:25px;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column}
+aside .row{padding-bottom:18px}
+.index{color:#777770;font-size:11px}
+ol{list-style:none;padding:0;margin-bottom:16px}
+li{border-top:1px solid #e6e5df}
+li button{font-weight:650;font-size:14px;display:flex;align-items:center;gap:16px;width:100%;min-height:clamp(46px,4.1vw,65px);line-height:1.3;text-align:left}
+time{font-size:12px;color:#6b6c66;letter-spacing:-.015em}
+li button[aria-current],li button[aria-current] time,li button:hover,li button:hover time{color:var(--rust)}
+li button[aria-current]:after{content:'';margin-left:auto;background:var(--hot);width:7px;height:7px;border-radius:50%;flex:none}
+aside p{font-size:13px;margin-top:auto;line-height:1.6;color:#60615e}
+.meta{margin:18px 0 32px;align-items:start;gap:36px}
+#caption{max-width:76ch;line-height:1.6}
+.links{display:flex;flex-wrap:wrap;gap:19px;justify-content:flex-end;flex:none}
+.links a{font-size:13px}
+.links a:hover,.text a:hover{color:var(--rust)}
+.text{border-top:1px solid var(--line);padding:19px 0 34px;font-size:12px;color:#656561;line-height:1.6}
+.text a{font-weight:650;text-decoration:underline;text-underline-offset:2px}
+@media(min-width:1001px) and (max-height:800px){.intro{margin:19px 0}.intro h1{font-size:37px}header .row{height:60px}aside{padding:20px 24px}li button{min-height:43px}.meta{margin:14px 0 24px}}
+@media(max-width:1110px){aside{padding:20px}li button{font-size:13px;gap:12px;min-height:44px}.switcher button{padding:9px 10px}.intro h1{font-size:34px}}
+@media(max-width:950px){.content{grid-template-columns:1fr;gap:15px}.intro{margin:23px 0 18px}.intro h1{font-size:32px}.wrap{width:92%}.intro, .meta{flex-wrap:wrap;gap:15px}aside{padding:23px}.meta .links{flex:auto;justify-content:flex-start}.links{gap:16px}.switcher{max-width:100%}ol{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}#play span{width:64px;height:64px}#play svg{width:30px;height:30px}}
+@media(max-width:620px){.brand{font-size:18px;gap:5px}.logo{width:34px}.cta{font-size:12px;padding:0 11px;height:36px;gap:5px}.cta svg{width:15px}.row{gap:9px}header .row{height:59px}.intro{display:block}.intro h1{margin-top:6px;line-height:1.04;font-size:30px}.label{font-size:10px}.switcher{margin-top:18px;width:100%}.switcher button{font-size:12px;padding:9px 2px;flex:auto}.switcher button span{font-size:10px;margin-left:4px}.frame,aside{border-radius:13px}aside{padding:18px}aside .row{padding-bottom:14px}h2{font-size:21px}ol{display:block;margin-bottom:8px}li button{min-height:42px}#play span{width:50px;height:50px}#play svg{width:24px;height:24px}.meta{margin:15px 0 20px;font-size:13px}.links{gap:18px}}
+@media(max-width:365px){.brand{font-size:16px}.cta{font-size:11px;padding:0 9px}.switcher button span{display:none}.links a{font-size:12px}.wrap{width:94%}.links{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><a class="brand" href="index.html"><!--mark-->Stunt Double</a><a href="index.html" class="cta">Open replay lab <!--right--></a></div></header>
+<main class="wrap">
+  <div class="row intro">
+    <div><div class="label">OpenClaw &nbsp;×&nbsp; NVIDIA OpenShell</div><h1 id="title">The disappearing bug</h1></div>
+    <div class="switcher" role="group" aria-label="Choose a video">
+      <button id="demo" aria-pressed="true">Showcase <span>01:38</span></button>
+      <button id="live" aria-pressed="false">Live run at 6× <span>00:21</span></button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="frame"><video id="film" playsinline controls preload="metadata"></video>
+      <button id="play" aria-label="Play video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17L20 12z"/></svg></span></button>
+    </div>
+    <aside><div class="row"><h2>Chapters</h2><span class="index" id="track"></span></div>
+      <ol id="chapters"></ol><p id="aside"></p>
+    </aside>
+  </div>
+  <div class="meta"><p id="caption"></p><div class="links">
+    <a download id="movie">MP4 <!--download--></a>
+    <a download href="Stunt-Double.srt" id="captions">Captions <!--download--></a>
+    <a download href="live-air.json" id="receipt" hidden>Run receipt <!--download--></a>
+    <a download href="Stunt-Double.html">Offline lab <!--download--></a>
+    <a download href="Stunt-Double-Source.zip">Source <!--download--></a>
+  </div></div>
+  <footer class="text">Fictional data throughout. Synthetic narration via Kokoro-82M. “Ethernight Club” by Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, edited. &nbsp;<a href="CREDITS.md" download>Credits</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),film=$('#film')
+const sources={
+  demo:{title:'The disappearing bug',file:'Stunt-Double.mp4',poster:'Thumbnail.png',track:'English · CC',
+    aside:'The demo uses instrumented mock sites. Browser actions are retimed and the terminal section shows recorded command output.',
+    caption:'A boarding pass starts scanning the moment the passenger becomes John Doe. Watch OpenClaw find a replacement that preserves the failure and see OpenShell block an outbound request.',
+    parts:[[0,'A pass that won’t scan'],[16.4,'Two isolated workspaces'],[31.1,'The agent experiments'],[45.5,'Fifteen more pixels'],[54.7,'OpenShell blocks the probe'],[66.4,'The attachment check'],[78.2,'Two identical ZIPs'],[84.6,'Checkout and handoff']]},
+  live:{title:'A second investigation',file:'Live-run-6x.mp4',poster:'live.png',track:'Silent · 6×',
+    aside:'Continuous browser recording of one real run. Two frames sampled per second, played back at twelve. The timer shows wall-clock time.',
+    caption:'The same source goes through a later run with an added command policy. This time the agent chooses Wren Winter Westwood. Pause at the end to read the supervisor denial or download the receipt.',
+    parts:[[0,'Prepare the recording'],[.76,'Check the source files'],[1.8,'Pass the 118-byte brief'],[8.9,'Read the control'],[10.2,'Try short names'],[11.6,'Test longer names'],[14.7,'Run the outbound probe'],[17.75,'Verify the handoff']]}
+}
+let current
+function sync(){
+ const buttons=Array.from($('#chapters').querySelectorAll('button'))
+ let at=0
+ current.parts.forEach(([start],i)=>{if(start<=film.currentTime+.01)at=i})
+ buttons.forEach((b,i)=>{if(i===at)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
+}
+function play(){
+ film.play().catch(()=>{film.controls=true;$('#play').hidden=true})
+}
+function choose(id){
+ current=sources[id]
+ film.pause();film.controls=false;film.replaceChildren()
+ $('#play').hidden=false
+ film.poster=current.poster
+ if(id==='demo'){
+  const t=document.createElement('track')
+  t.kind='captions';t.label='English';t.srclang='en';t.src='<!--vtt-->';film.append(t)
+ }
+ film.src=current.file
+ film.setAttribute('aria-label',current.title)
+ for(const name of ['demo','live'])$('#'+name).setAttribute('aria-pressed',String(name===id))
+ for(const name of ['title','caption','aside','track'])$('#'+name).textContent=current[name]
+ $('#movie').href=current.file
+ $('#captions').hidden=id!=='demo';$('#receipt').hidden=id!=='live'
+ $('#chapters').replaceChildren(...current.parts.map(([s,label])=>{
+  const li=document.createElement('li'),b=document.createElement('button'),time=document.createElement('time')
+  time.textContent=[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':')
+  b.append(time,label);b.onclick=()=>{film.currentTime=s;play()}
+  li.append(b);return li
+ }))
+ sync()
+}
+film.onplay=()=>{film.controls=true;$('#play').hidden=true}
+film.onended=()=>{film.controls=false;$('#play').hidden=false}
+film.ontimeupdate=sync
+$('#play').onclick=play
+for(const name of ['demo','live'])$('#'+name).onclick=()=>{if(current!==sources[name])location.hash=name}
+function restore(){choose(location.hash==='#live'?'live':'demo')}
+window.onhashchange=restore;restore()
+</script>
+</body></html>

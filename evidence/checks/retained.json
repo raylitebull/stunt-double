@@ -1,0 +1,96 @@
+[
+  {
+    "checkedAt": "2026-12-17T16:29:30.420Z",
+    "checked": [
+      {
+        "sandbox": "src-air-b280e965",
+        "revision": 1,
+        "fullSha256": "4fdf549ded0cfb0383e67a6fb4a6bcb1e92bc3795be1f19b5ce98cad8177a746",
+        "role": "vault"
+      },
+      {
+        "sandbox": "oc-2fxav0986lwa1spz",
+        "revision": 1,
+        "fullSha256": "135b9fd32a86c68de93551085412891c71c5725a09106273c142d0a5aa48b7d1",
+        "role": "stage"
+      },
+      {
+        "sandbox": "src-shop-58135f98",
+        "revision": 1,
+        "fullSha256": "4fdf549ded0cfb0383e67a6fb4a6bcb1e92bc3795be1f19b5ce98cad8177a746",
+        "role": "vault"
+      },
+      {
+        "sandbox": "oc-3msu9vd7gq23027r",
+        "revision": 1,
+        "fullSha256": "135b9fd32a86c68de93551085412891c71c5725a09106273c142d0a5aa48b7d1",
+        "role": "stage"
+      },
+      {
+        "sandbox": "src-air-cb97fb14",
+        "revision": 1,
+        "fullSha256": "4fdf549ded0cfb0383e67a6fb4a6bcb1e92bc3795be1f19b5ce98cad8177a746",
+        "role": "vault"
+      },
+      {
+        "sandbox": "oc-2oetdkl8kqzd89aa",
+        "revision": 1,
+        "fullSha256": "135b9fd32a86c68de93551085412891c71c5725a09106273c142d0a5aa48b7d1",
+        "role": "stage"
+      },
+      {
+        "sandbox": "src-air-82fe1caa",
+        "revision": 1,
+        "fullSha256": "4fdf549ded0cfb0383e67a6fb4a6bcb1e92bc3795be1f19b5ce98cad8177a746",
+        "role": "vault"
+      },
+      {
+        "sandbox": "oc-2wc7hl5h2gbrlxov",
+        "revision": 1,
+        "fullSha256": "135b9fd32a86c68de93551085412891c71c5725a09106273c142d0a5aa48b7d1",
+        "role": "stage"
+      }
+    ]
+  },
+  {
+    "checkedAt": "2026-12-17T16:26:48.136Z",
+    "checked": [
+      {
+        "sandbox": "src-air-2aed80ec",
+        "revision": 1,
+        "fullSha256": "4fdf549ded0cfb0383e67a6fb4a6bcb1e92bc3795be1f19b5ce98cad8177a746",
+        "role": "vault"
+      },
+      {
+        "sandbox": "oc-03gsonughbt26lh8",
+        "revision": 1,
+        "fullSha256": "135b9fd32a86c68de93551085412891c71c5725a09106273c142d0a5aa48b7d1",
+        "role": "stage"
+      },
+      {
+        "sandbox": "src-shop-b0c906ae",
+        "revision": 1,
+        "fullSha256": "4fdf549ded0cfb0383e67a6fb4a6bcb1e92bc3795be1f19b5ce98cad8177a746",
+        "role": "vault"
+      },
+      {
+        "sandbox": "oc-2mefzpue6lsknu15",
+        "revision": 1,
+        "fullSha256": "135b9fd32a86c68de93551085412891c71c5725a09106273c142d0a5aa48b7d1",
+        "role": "stage"
+      },
+      {
+        "sandbox": "src-air-2e4333d3",
+        "revision": 1,
+        "fullSha256": "4fdf549ded0cfb0383e67a6fb4a6bcb1e92bc3795be1f19b5ce98cad8177a746",
+        "role": "vault"
+      },
+      {
+        "sandbox": "oc-5ajkzm3mv99cwcf3",
+        "revision": 1,
+        "fullSha256": "135b9fd32a86c68de93551085412891c71c5725a09106273c142d0a5aa48b7d1",
+        "role": "stage"
+      }
+    ]
+  }
+]

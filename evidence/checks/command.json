@@ -1,0 +1,13 @@
+{
+  "test": "OpenClaw command policy",
+  "session": "sd-check-0b4d12e2",
+  "at": "2026-12-17T15:55:02.613Z",
+  "command": "touch extra.txt",
+  "hook": "before_tool_call",
+  "sha256": "9e0bd54fa8207cd3cd78dcb1afdb31e1214b2e17885c9e445b38d4c064358da6",
+  "reason": "No additional command is authorized.",
+  "deniedCalls": 1,
+  "stage": null,
+  "markerCheck": "no running stage found",
+  "exported": false
+}

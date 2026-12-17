@@ -1,0 +1,98 @@
+[
+  {
+    "id": "scan",
+    "frame": 0,
+    "frames": 144,
+    "offset": 10
+  },
+  {
+    "id": "trigger",
+    "frame": 144,
+    "frames": 168,
+    "offset": 6
+  },
+  {
+    "id": "double",
+    "frame": 312,
+    "frames": 180,
+    "offset": 6
+  },
+  {
+    "id": "observe",
+    "frame": 492,
+    "frames": 261,
+    "offset": 6
+  },
+  {
+    "id": "brief",
+    "frame": 753,
+    "frames": 180,
+    "offset": 6
+  },
+  {
+    "id": "search",
+    "frame": 933,
+    "frames": 210,
+    "offset": 6
+  },
+  {
+    "id": "shape",
+    "frame": 1143,
+    "frames": 222,
+    "offset": 6
+  },
+  {
+    "id": "width",
+    "frame": 1365,
+    "frames": 126,
+    "offset": 6
+  },
+  {
+    "id": "reduce",
+    "frame": 1491,
+    "frames": 150,
+    "offset": 6
+  },
+  {
+    "id": "probe",
+    "frame": 1641,
+    "frames": 135,
+    "offset": 6
+  },
+  {
+    "id": "deny",
+    "frame": 1776,
+    "frames": 216,
+    "offset": 6
+  },
+  {
+    "id": "contract",
+    "frame": 1992,
+    "frames": 150,
+    "offset": 6
+  },
+  {
+    "id": "fix",
+    "frame": 2142,
+    "frames": 204,
+    "offset": 6
+  },
+  {
+    "id": "twins",
+    "frame": 2346,
+    "frames": 192,
+    "offset": 6
+  },
+  {
+    "id": "checkout",
+    "frame": 2538,
+    "frames": 141,
+    "offset": 6
+  },
+  {
+    "id": "handoff",
+    "frame": 2679,
+    "frames": 264,
+    "offset": 6
+  }
+]

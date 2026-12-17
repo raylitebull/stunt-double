@@ -1,0 +1,63 @@
+<header class="mast">
+  <div class="wrap top">
+    <a class="word" href="#lab" aria-label="Stunt Double home">
+      <svg class="logo" width="46" height="32" viewBox="0 0 52 36" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2h13a16 16 0 0 1 0 32H1L12 2Zm6 8-5.5 16H25a8 8 0 0 0 0-16Zm15-8h2a16 16 0 0 1 0 32h-2a19 19 0 0 0 0-32Z"/></svg>
+      Stunt Double
+    </a>
+    <nav aria-label="Workspace"><button data-tab="lab"><i data-icon="screen"></i>Replay lab</button><button data-tab="trace"><i data-icon="flow"></i>Agent trace</button><button data-tab="shell"><i data-icon="shield"></i>OpenShell</button></nav>
+    <div class="utility"><span class="mode"><i></i>Recorded run</span><button id="info" class="square" title="How this works" aria-label="How this works"><i data-icon="help"></i></button></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="headline">
+    <div class="title-group">
+      <div class="choose">
+        <button id="case" aria-haspopup="true" aria-expanded="false"></button>
+        <div id="caseMenu" hidden><button data-case="air"><i data-icon="plane"></i><span>Kite Air<small>Boarding pass won’t scan</small></span></button>
+          <button data-case="shop"><i data-icon="bag"></i><span>Pine &amp; Post<small>Receipt rejects a valid email</small></span></button></div>
+      </div>
+      <h1 id="title"></h1>
+    </div>
+    <div class="tools"><button id="other" class="subtle"></button>
+      <button id="export" class="primary"><i data-icon="box"></i>View handoff<i data-icon="right"></i></button></div>
+  </section>
+  <section id="lab" class="board">
+    <div class="stage">
+      <div class="scenes">
+        <div class="frame"><div class="slate"><span><i data-icon="lock"></i>Source · mock</span><b id="sourceStatus"></b></div>
+          <div class="mat"><div id="original" class="device"><img id="source" alt="Fictional original session"><video id="sourceVideo" playsinline muted hidden></video></div></div>
+        </div>
+        <div class="split"><i data-icon="parallel"></i></div>
+        <div class="frame"><div class="slate"><span><i data-icon="copy"></i><span id="castName">Stunt double</span></span><b id="castStatus"></b></div>
+          <div class="mat"><div id="replacement" class="device"><img id="result" alt="Verified synthetic reproduction"><div id="preview" hidden></div><video id="replay" playsinline muted hidden></video></div></div>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Play recorded comparison"><i data-icon="play"></i> Play run</button>
+        <span class="time" id="time">0:00</span>
+        <input type="range" min="0" max="1000" value="0" id="position" aria-label="Seek recorded comparison">
+        <span class="time" id="duration"></span>
+        <button id="detail" aria-pressed="false" title="Zoom to the failure" aria-label="Zoom to the failure"><i data-icon="focus"></i><span>Inspect</span></button>
+        <button id="expand" title="Expand comparison" aria-label="Expand comparison"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <aside class="inspector">
+      <div id="inspectorContent">
+        <div class="section-top"><h2>Input lab</h2><button class="inline" id="reset"><i data-icon="reset"></i>Reset</button></div>
+        <div class="group" id="names"><div class="row"><h3 id="fieldLabel"></h3><button class="inline" id="custom">Try a name</button></div><div id="picks"></div></div>
+        <div class="group" id="viewport"><div class="row"><label for="width">Viewport</label><output id="size" for="width"></output></div>
+          <input type="range" id="width" min="0" max="7" step="1" value="2" aria-label="Synthetic viewport in CSS pixels"><div class="ticks"><small>320</small><small>460 px</small></div>
+        </div>
+        <button id="repair" role="switch" aria-checked="false"><span><i data-icon="wrench"></i>Apply repair</span><span class="switch"></span></button>
+      </div>
+      <div class="finding"><div id="finding" aria-live="polite"></div><button class="inline" data-goto="trace">Inspect experiments <i data-icon="right"></i></button></div>
+    </aside>
+  </section>
+  <section id="trace" class="detail" hidden></section>
+  <section id="shell" class="detail" hidden></section>
+  <footer>
+    <span id="statusLine" aria-live="polite"></span>
+    <button class="inline" data-goto="shell" id="shieldLine"><i data-icon="shield"></i>OpenShell blocked outbound traffic<i data-icon="right"></i></button>
+  </footer>
+</main>
+<dialog id="modal"><div class="modal-top"><span id="modalLabel"></span><button id="close" class="square" aria-label="Close"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
