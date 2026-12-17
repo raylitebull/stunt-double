@@ -1,0 +1,173 @@
+1
+00:00:00,333 --> 00:00:01,978
+This boarding pass won’t scan.
+
+2
+00:00:01,993 --> 00:00:04,473
+Change the name to John Doe, and it
+works.
+
+3
+00:00:05,000 --> 00:00:07,565
+That’s the trouble with scrubbing a bug
+report.
+
+4
+00:00:07,580 --> 00:00:10,057
+Sometimes the detail you hide is the
+trigger.
+
+5
+00:00:10,600 --> 00:00:12,305
+So I built Stunt Double.
+
+6
+00:00:12,320 --> 00:00:14,135
+OpenClaw finds a different passenger
+
+7
+00:00:14,150 --> 00:00:16,084
+who breaks the pass the same way.
+
+8
+00:00:16,600 --> 00:00:18,345
+Here’s a fictional check-in.
+
+9
+00:00:18,360 --> 00:00:20,325
+Inside NVIDIA OpenShell,
+
+10
+00:00:20,340 --> 00:00:22,255
+one sandbox checks the recording
+
+11
+00:00:22,270 --> 00:00:24,793
+against a replay of all five actions.
+
+12
+00:00:25,300 --> 00:00:28,095
+Only this brief goes to a second
+sandbox.
+
+13
+00:00:28,110 --> 00:00:30,784
+The passenger’s name and the video stay
+behind.
+
+14
+00:00:31,300 --> 00:00:33,155
+Watch what OpenClaw tries.
+
+15
+00:00:33,170 --> 00:00:36,155
+Four short names. Four successful scans.
+
+16
+00:00:36,170 --> 00:00:37,701
+Then it compares letter shapes.
+
+17
+00:00:38,300 --> 00:00:40,315
+Both names have twenty characters.
+
+18
+00:00:40,330 --> 00:00:41,325
+Lili fits.
+
+19
+00:00:41,340 --> 00:00:43,905
+Mara covers fifty-seven pixels of the
+code.
+
+20
+00:00:43,920 --> 00:00:45,213
+Both readers fail.
+
+21
+00:00:45,700 --> 00:00:47,845
+Give the screen just fifteen more
+pixels,
+
+22
+00:00:47,860 --> 00:00:49,306
+and both can read it again.
+
+23
+00:00:49,900 --> 00:00:52,705
+OpenClaw gets the replay down to two
+actions.
+
+24
+00:00:52,720 --> 00:00:54,360
+Enter the name. Submit.
+
+25
+00:00:54,900 --> 00:00:56,635
+Then it tests the boundary,
+
+26
+00:00:56,650 --> 00:00:58,976
+with an empty upload to example dot com.
+
+27
+00:00:59,400 --> 00:01:01,745
+A network error alone proves nothing.
+
+28
+00:01:01,760 --> 00:01:04,165
+Here’s the matching denial from
+OpenShell,
+
+29
+00:01:04,180 --> 00:01:05,929
+in the very same sandbox.
+
+30
+00:01:06,600 --> 00:01:09,445
+What if I attach the original video to
+the proposal?
+
+31
+00:01:09,460 --> 00:01:11,017
+The validator rejects it.
+
+32
+00:01:11,600 --> 00:01:15,195
+A fresh browser rebuilds the failure
+from the approved recipe.
+
+33
+00:01:15,210 --> 00:01:17,788
+Turn on the fix, and the same pass
+scans.
+
+34
+00:01:18,400 --> 00:01:21,225
+Two different recordings led to that
+same recipe.
+
+35
+00:01:21,240 --> 00:01:23,948
+Even the zip files match, byte for byte.
+
+36
+00:01:24,800 --> 00:01:26,745
+A second case catches a checkout
+
+37
+00:01:26,760 --> 00:01:28,748
+that turns a plus sign into a space.
+
+38
+00:01:29,500 --> 00:01:31,945
+The developer gets a replay,
+screenshots,
+
+39
+00:01:31,960 --> 00:01:33,835
+and a regression they can run.
+
+40
+00:01:33,850 --> 00:01:35,901
+The passenger stays out of the ticket.
