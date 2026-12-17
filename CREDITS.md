@@ -4,7 +4,7 @@
 
 Stunt Double was created for the OpenClaw Challenge, Round 2. This project includes the two fictional sites, their intentional defects and prepared repairs, the experiment catalog, recording and verification logic, OpenClaw skill and host hook, sandbox profiles, replay lab, packet generator, story and video composition. It builds on the tools below. The recorded agents worked against synthetic fixtures. No customer recording or outside account was needed.
 
-OpenAI Codex assisted extensively with the concept, programming, troubleshooting, local runs, writing, design, voice script and video production. A separate local Qwen model made the OpenClaw tool choices shown in the evidence. The project requires no paid model endpoint, hosting subscription or other paid service to run. Development assistance and the runtime are distinct. Setup downloads public software and model files.
+OpenAI Codex running Astra 6.3 assisted extensively with the concept, programming, troubleshooting, local runs, writing, design, voice script and video production. A separate local Qwen model made the OpenClaw tool choices shown in the evidence. The project requires no paid model endpoint, hosting subscription or other paid service to run. Development assistance and the runtime are distinct. Setup downloads public software and model files.
 
 ## Agent and runtime
 
